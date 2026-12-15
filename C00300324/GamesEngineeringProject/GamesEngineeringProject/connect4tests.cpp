@@ -1,54 +1,139 @@
 #include <gtest/gtest.h>
 #include "connect4.h"
 
+
 void resetBoard() {
     board.assign(HEIGHT, std::vector<char>(WIDTH, '.'));
 }
 
-// Test 1: Disk drops into the chosen column.
-TEST(ConnectFour, DropDisk_CorrectColumn) {
+// RACC TESTS: P = A ^ B ^ C ^ D //A is first disk in the 4 being checked, B is second, C is third, D is fourth. 
+// All 4 must be true for a win to be found
+
+// T1  XXXX
+TEST(HorizontalRACC, AllFour) {
     resetBoard();
-    EXPECT_EQ(board[5][1], '.');
-    EXPECT_EQ(dropdisk(1, 'X'), true);
-    EXPECT_EQ(board[5][1], 'X');
-}
+    board[5][0] = 'X';
+    board[5][1] = 'X';
+    board[5][2] = 'X';
+    board[5][3] = 'X';
 
-// Test 2: Players switch between X and O.
-TEST(ConnectFour, NextPlayer_SwitchesPlayers) {
-    EXPECT_EQ(nextPlayer('X'), 'O');
-    EXPECT_EQ(nextPlayer('O'), 'X');
-}
-
-// Test 3: Horizontal win.
-TEST(ConnectFour, CheckWin_Horizontal) {
-    resetBoard();
-
-    EXPECT_EQ(checkWin('X'), false);
-    dropdisk(0, 'X');
-    dropdisk(1, 'X');
-    dropdisk(2, 'X');
-    dropdisk(3, 'X');
     EXPECT_EQ(checkWin('X'), true);
-
 }
 
-// Test 4: Vertical win.
-TEST(ConnectFour, CheckWin_Vertical) {
+// T2  .XXX
+TEST(HorizontalRACC, MissingA) {
     resetBoard();
-
-    EXPECT_EQ(checkWin('O'), false);
-    dropdisk(0, 'O');
-    dropdisk(0, 'O');
-    dropdisk(0, 'O');
-    dropdisk(0, 'O');
-    EXPECT_EQ(checkWin('O'), true);
-}
-
-// Test 5: Diagonal win.
-TEST(ConnectFour, CheckWin_Diagonal) {
-    resetBoard();
+    board[5][1] = 'X';
+    board[5][2] = 'X';
+    board[5][3] = 'X';
 
     EXPECT_EQ(checkWin('X'), false);
+}
+
+// T3  X.XX
+TEST(HorizontalRACC, MissingB) {
+    resetBoard();
+    board[5][0] = 'X';
+    board[5][2] = 'X';
+    board[5][3] = 'X';
+
+    EXPECT_EQ(checkWin('X'), false);
+}
+
+// T4  XX.X
+TEST(HorizontalRACC, MissingC) {
+    resetBoard();
+    board[5][0] = 'X';
+    board[5][1] = 'X';
+    board[5][3] = 'X';
+
+    EXPECT_EQ(checkWin('X'), false);
+}
+
+// T5  XXX.
+TEST(HorizontalRACC, MissingD) {
+    resetBoard();
+    board[5][0] = 'X';
+    board[5][1] = 'X';
+    board[5][2] = 'X';
+
+    EXPECT_EQ(checkWin('X'), false);
+}
+
+// Check vertical wins RACC
+// T6   X
+//      X
+//      X
+//      X
+TEST(VerticalRACC, AllFour) {
+    resetBoard();
+    board[2][0] = 'X';
+    board[3][0] = 'X';
+    board[4][0] = 'X';
+    board[5][0] = 'X';
+
+    EXPECT_EQ(checkWin('X'), true);
+}
+
+// T7   .
+//      X
+//      X
+//      X
+TEST(VerticalRACC, MissingA) {
+    resetBoard();
+    board[3][0] = 'X';
+    board[4][0] = 'X';
+    board[5][0] = 'X';
+
+    EXPECT_EQ(checkWin('X'), false);
+}
+
+// T8   X
+//      .
+//	    X
+//	    X
+TEST(VerticalRACC, MissingB) {
+    resetBoard();
+    board[2][0] = 'X';
+    board[4][0] = 'X';
+    board[5][0] = 'X';
+
+    EXPECT_EQ(checkWin('X'), false);
+}
+
+// T9   X
+//      X
+//	    .
+//	    X
+TEST(VerticalRACC, MissingC) {
+    resetBoard();
+    board[2][0] = 'X';
+    board[3][0] = 'X';
+    board[5][0] = 'X';
+
+    EXPECT_EQ(checkWin('X'), false);
+}
+
+// T10  X
+//      X
+//      X
+//      .
+TEST(VerticalRACC, MissingD) {
+    resetBoard();
+    board[2][0] = 'X';
+    board[3][0] = 'X';
+    board[4][0] = 'X';
+
+    EXPECT_EQ(checkWin('X'), false);
+}
+
+// Check diagnal up wins RACC
+// T11     X
+//        X
+//       X
+//      X
+TEST(RisingDiagonalRACC, AllFour) {
+    resetBoard();
     board[5][0] = 'X';
     board[4][1] = 'X';
     board[3][2] = 'X';
@@ -57,41 +142,218 @@ TEST(ConnectFour, CheckWin_Diagonal) {
     EXPECT_EQ(checkWin('X'), true);
 }
 
-
-// Test 6: Full board with no winner.
-TEST(ConnectFour, FullBoard_NoWinner) {
+// T12     X
+//        X
+//       X
+//      .
+TEST(RisingDiagonalRACC, MissingA) {
     resetBoard();
+    board[4][1] = 'X';
+    board[3][2] = 'X';
+    board[2][3] = 'X';
+
+    EXPECT_EQ(checkWin('X'), false);
+}
+
+// T13     X
+//        X
+//       .
+//      X
+TEST(RisingDiagonalRACC, MissingB) {
+    resetBoard();
+    board[5][0] = 'X';
+    board[3][2] = 'X';
+    board[2][3] = 'X';
+
+    EXPECT_EQ(checkWin('X'), false);
+}
+
+// T14     X
+//        .
+//       X
+//      X
+TEST(RisingDiagonalRACC, MissingC) {
+    resetBoard();
+    board[5][0] = 'X';
+    board[4][1] = 'X';
+    board[2][3] = 'X';
+
+    EXPECT_EQ(checkWin('X'), false);
+}
+
+// T15     .
+//        X
+//       X
+//      X
+TEST(RisingDiagonalRACC, MissingD) {
+    resetBoard();
+    board[5][0] = 'X';
+    board[4][1] = 'X';
+    board[3][2] = 'X';
+
+    EXPECT_EQ(checkWin('X'), false);
+}
+
+// Check diagnal down wins RACC
+// T16  X
+//       X
+//        X
+//         X
+TEST(FallingDiagonalRACC, AllFour) {
+    resetBoard();
+    board[2][0] = 'X';
+    board[3][1] = 'X';
+    board[4][2] = 'X';
+    board[5][3] = 'X';
+
+    EXPECT_EQ(checkWin('X'), true);
+}
+
+// T17  .
+//       X
+//        X
+//         X
+TEST(FallingDiagonalRACC, MissingA) {
+    resetBoard();
+    board[3][1] = 'X';
+    board[4][2] = 'X';
+    board[5][3] = 'X';
+
+    EXPECT_EQ(checkWin('X'), false);
+}
+
+// T18  X
+//       .
+//        X
+//         X
+TEST(FallingDiagonalRACC, MissingB) {
+    resetBoard();
+    board[2][0] = 'X';
+    board[4][2] = 'X';
+    board[5][3] = 'X';
+
+    EXPECT_EQ(checkWin('X'), false);
+}
+
+// T19  X
+//       X
+//        .
+//         X
+TEST(FallingDiagonalRACC, MissingC) {
+    resetBoard();
+    board[2][0] = 'X';
+    board[3][1] = 'X';
+    board[5][3] = 'X';
+
+    EXPECT_EQ(checkWin('X'), false);
+}
+
+// T20  X
+//       X
+//        X
+//         .
+TEST(FallingDiagonalRACC, MissingD) {
+    resetBoard();
+    board[2][0] = 'X';
+    board[3][1] = 'X';
+    board[4][2] = 'X';
+
+    EXPECT_EQ(checkWin('X'), false);
+}
+
+// Out of bounds checks for drop disk
+
+// T21  Column -1
+TEST(DropDisk, BelowMinimum) {
+    resetBoard();
+    const auto before = board;
+
+    EXPECT_EQ(dropdisk(-1, 'X'), false);
+    EXPECT_EQ(board, before);
+}
+
+// T22  X......
+TEST(DropDisk, FirstColumn) {
+    resetBoard();
+
+    EXPECT_EQ(dropdisk(0, 'X'), true);
+    EXPECT_EQ(board[5][0], 'X');
+}
+
+// T23  Column 7
+TEST(DropDisk, AboveMaximum) {
+    resetBoard();
+    const auto before = board;
+
+    EXPECT_EQ(dropdisk(7, 'X'), false);
+    EXPECT_EQ(board, before);
+}
+
+// T24  ......O
+//      ......X
+TEST(DropDisk, StacksDisks) {
+    resetBoard();
+    board[5][6] = 'X';
+
+    EXPECT_EQ(dropdisk(6, 'O'), true);
+    EXPECT_EQ(board[4][6], 'O');
+    EXPECT_EQ(board[5][6], 'X');
+}
+
+// T25  ...X...
+//      ...X...
+//      ...X...
+//      ...X...
+//      ...X...
+//      ...X...
+TEST(DropDisk, FullColumn) {
+    resetBoard();
+
+    for (int row = 0; row < HEIGHT; row++) {
+        board[row][3] = 'X';
+    }
+
+    const auto before = board;
+
+    EXPECT_EQ(dropdisk(3, 'O'), false);
+    EXPECT_EQ(board, before);
+}
+
+// Board full predicate coverage tests
+
+// T26  XXXXXX.
+//      XXXXXXX
+//      XXXXXXX
+//      XXXXXXX
+//      XXXXXXX
+//      XXXXXXX
+TEST(BoardFull, OneSpaceLeft) {
+    board.assign(HEIGHT, std::vector<char>(WIDTH, 'X'));
+    board[0][6] = '.';
+
     EXPECT_EQ(boardFull(), false);
-    board = {
-        { 'X', 'X', 'O', 'O', 'X', 'X', 'O' },
-        { 'O', 'O', 'X', 'X', 'O', 'O', 'X' },
-        { 'X', 'X', 'O', 'O', 'X', 'X', 'O' },
-        { 'O', 'O', 'X', 'X', 'O', 'O', 'X' },
-        { 'X', 'X', 'O', 'O', 'X', 'X', 'O' },
-        { 'O', 'O', 'X', 'X', 'O', 'O', 'X' }
-    };
+}
+
+// T27  XXXXXXX
+//      XXXXXXX
+//      XXXXXXX
+//      XXXXXXX
+//      XXXXXXX
+//      XXXXXXX
+TEST(BoardFull, FullBoard) {
+    board.assign(HEIGHT, std::vector<char>(WIDTH, 'X'));
 
     EXPECT_EQ(boardFull(), true);
 }
 
-// Test 7: Reject columns outside the board.
-TEST(ConnectFour, DropDisk_InvalidColumn) {
-    resetBoard();
+// Player switching predicate coverage tests
 
-
-    EXPECT_EQ(dropdisk(-1, 'X'), false);
-    EXPECT_EQ(dropdisk(7, 'X'), false);
-
+// T28  X -> O
+TEST(NextPlayer, XtoO) {
+    EXPECT_EQ(nextPlayer('X'), 'O');
 }
 
-// Test 8: Reject a disk when the column is full.
-TEST(ConnectFour, DropDisk_FullColumn) {
-    resetBoard();
-
-    for (int i = 0; i < HEIGHT; i++) {
-        dropdisk(0, 'X');
-    }
-
-    EXPECT_EQ(dropdisk(0, 'O'), false);
-
+// T29  O -> X
+TEST(NextPlayer, OtoX) {
+    EXPECT_EQ(nextPlayer('O'), 'X');
 }

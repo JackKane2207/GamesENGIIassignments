@@ -1,10 +1,10 @@
 {
     "Version": "1.2",
     "Data": {
-        "Source": "c:\\users\\jackk\\desktop\\enginproj\\gamesengineeringproject\\gamesengineeringproject\\main.cpp",
+        "Source": "c:\\users\\jackk\\desktop\\enginproj\\gamesengproj\\gamesengineeringproject\\gamesengineeringproject\\main.cpp",
         "ProvidedModule": "",
         "Includes": [
-            "c:\\users\\jackk\\desktop\\enginproj\\gamesengineeringproject\\gamesengineeringproject\\connect4.h",
+            "c:\\users\\jackk\\desktop\\enginproj\\gamesengproj\\gamesengineeringproject\\gamesengineeringproject\\connect4.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\vector",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\yvals_core.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\vcruntime.h",

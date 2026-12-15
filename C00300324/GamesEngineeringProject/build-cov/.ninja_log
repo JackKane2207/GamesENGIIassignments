@@ -1,0 +1,10 @@
+# ninja log v7
+33	341	8190490047261802	CMakeFiles/connect_four_tests.dir/GamesEngineeringProject/connect4.cpp.obj	8b83c6c413b5c085
+25	631	8190490047181808	_deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.obj	9134ef340ca3c2a
+29	956	8190490047221785	CMakeFiles/connect_four_tests.dir/GamesEngineeringProject/connect4tests.cpp.obj	69481e8b891d2f38
+20	3978	8190490047131806	_deps/googletest-build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.obj	d44048caa46350cb
+3980	4102	8190490086744315	lib/libgtest.a	679f530b52c2498
+4102	4179	8190490087959604	lib/libgtest_main.a	4c4b1227e0f1b70a
+4180	4594	8190490092816004	connect_four_tests.exe	69de2244faa16a21
+4180	4594	8190490092816004	connect_four_tests[1]_tests.cmake	69de2244faa16a21
+4180	4594	8190490092816004	C:/Users/jackk/Desktop/enginProj/gamesEngProj/GamesEngineeringProject/build-cov/connect_four_tests[1]_tests.cmake	69de2244faa16a21

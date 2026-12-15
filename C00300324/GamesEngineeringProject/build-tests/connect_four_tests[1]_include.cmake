@@ -1,0 +1,5 @@
+if(EXISTS "C:/Users/jackk/Desktop/enginProj/gamesEngProj/GamesEngineeringProject/build-tests/connect_four_tests[1]_tests.cmake")
+  include("C:/Users/jackk/Desktop/enginProj/gamesEngProj/GamesEngineeringProject/build-tests/connect_four_tests[1]_tests.cmake")
+else()
+  add_test(connect_four_tests_NOT_BUILT connect_four_tests_NOT_BUILT)
+endif()
