@@ -6,9 +6,11 @@ void resetBoard() {
     board.assign(HEIGHT, std::vector<char>(WIDTH, '.'));
 }
 
-// RACC TESTS: P = A ^ B ^ C ^ D //A is first disk in the 4 being checked, B is second, C is third, D is fourth. 
+// RACC TESTS: P = A && B && C && D 
+// A is first disk in the 4 being checked, B is second, C is third, D is fourth. 
 // All 4 must be true for a win to be found
 
+// Test for when Major is true in A, B, C, D (All clauses are true)
 // T1  XXXX
 TEST(HorizontalRACC, AllFour) {
     resetBoard();
@@ -20,6 +22,7 @@ TEST(HorizontalRACC, AllFour) {
     EXPECT_EQ(checkWin('X'), true);
 }
 
+// A is major and is false
 // T2  .XXX
 TEST(HorizontalRACC, MissingA) {
     resetBoard();
@@ -30,6 +33,7 @@ TEST(HorizontalRACC, MissingA) {
     EXPECT_EQ(checkWin('X'), false);
 }
 
+// B is major and is false
 // T3  X.XX
 TEST(HorizontalRACC, MissingB) {
     resetBoard();
@@ -40,6 +44,7 @@ TEST(HorizontalRACC, MissingB) {
     EXPECT_EQ(checkWin('X'), false);
 }
 
+// C is major and is false
 // T4  XX.X
 TEST(HorizontalRACC, MissingC) {
     resetBoard();
@@ -50,6 +55,7 @@ TEST(HorizontalRACC, MissingC) {
     EXPECT_EQ(checkWin('X'), false);
 }
 
+// D is major and is false
 // T5  XXX.
 TEST(HorizontalRACC, MissingD) {
     resetBoard();
@@ -60,6 +66,7 @@ TEST(HorizontalRACC, MissingD) {
     EXPECT_EQ(checkWin('X'), false);
 }
 
+// Test for when Major is true in A, B, C, D (All clauses are true)
 // Check vertical wins RACC
 // T6   X
 //      X
@@ -75,6 +82,7 @@ TEST(VerticalRACC, AllFour) {
     EXPECT_EQ(checkWin('X'), true);
 }
 
+// A is major and is false
 // T7   .
 //      X
 //      X
@@ -88,6 +96,7 @@ TEST(VerticalRACC, MissingA) {
     EXPECT_EQ(checkWin('X'), false);
 }
 
+// B is major and is false
 // T8   X
 //      .
 //	    X
@@ -101,6 +110,7 @@ TEST(VerticalRACC, MissingB) {
     EXPECT_EQ(checkWin('X'), false);
 }
 
+// C is major and is false
 // T9   X
 //      X
 //	    .
@@ -114,6 +124,7 @@ TEST(VerticalRACC, MissingC) {
     EXPECT_EQ(checkWin('X'), false);
 }
 
+// D is major and is false
 // T10  X
 //      X
 //      X
@@ -127,6 +138,7 @@ TEST(VerticalRACC, MissingD) {
     EXPECT_EQ(checkWin('X'), false);
 }
 
+// Test for when Major is true in A, B, C, D (All clauses are true)
 // Check diagnal up wins RACC
 // T11     X
 //        X
@@ -142,6 +154,7 @@ TEST(RisingDiagonalRACC, AllFour) {
     EXPECT_EQ(checkWin('X'), true);
 }
 
+// A is major and is false
 // T12     X
 //        X
 //       X
@@ -155,6 +168,7 @@ TEST(RisingDiagonalRACC, MissingA) {
     EXPECT_EQ(checkWin('X'), false);
 }
 
+// B is major and is false
 // T13     X
 //        X
 //       .
@@ -168,6 +182,7 @@ TEST(RisingDiagonalRACC, MissingB) {
     EXPECT_EQ(checkWin('X'), false);
 }
 
+// C is major and is false
 // T14     X
 //        .
 //       X
@@ -181,6 +196,7 @@ TEST(RisingDiagonalRACC, MissingC) {
     EXPECT_EQ(checkWin('X'), false);
 }
 
+// D is major and is false
 // T15     .
 //        X
 //       X
@@ -194,6 +210,7 @@ TEST(RisingDiagonalRACC, MissingD) {
     EXPECT_EQ(checkWin('X'), false);
 }
 
+// Test for when Major is true in A, B, C, D (All clauses are true)
 // Check diagnal down wins RACC
 // T16  X
 //       X
@@ -209,6 +226,7 @@ TEST(FallingDiagonalRACC, AllFour) {
     EXPECT_EQ(checkWin('X'), true);
 }
 
+// A is major and is false
 // T17  .
 //       X
 //        X
@@ -222,6 +240,7 @@ TEST(FallingDiagonalRACC, MissingA) {
     EXPECT_EQ(checkWin('X'), false);
 }
 
+// B is major and is false
 // T18  X
 //       .
 //        X
@@ -235,6 +254,7 @@ TEST(FallingDiagonalRACC, MissingB) {
     EXPECT_EQ(checkWin('X'), false);
 }
 
+// C is major and is false
 // T19  X
 //       X
 //        .
@@ -248,6 +268,7 @@ TEST(FallingDiagonalRACC, MissingC) {
     EXPECT_EQ(checkWin('X'), false);
 }
 
+// D is major and is false
 // T20  X
 //       X
 //        X
